@@ -1,0 +1,9 @@
+// Optional: let members of the "wheel" group start/stop twingate.service
+// without a password prompt. Install to /etc/polkit-1/rules.d/.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" &&
+        action.lookup("unit") == "twingate.service" &&
+        subject.isInGroup("wheel")) {
+        return polkit.Result.YES;
+    }
+});

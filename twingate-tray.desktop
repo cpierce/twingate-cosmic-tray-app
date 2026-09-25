@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Twingate Tray
+Comment=Top-bar toggle for the Twingate Linux client
+Exec=twingate-tray
+Icon=network-vpn-symbolic
+Terminal=false
+Categories=Network;
+X-GNOME-Autostart-enabled=true
