@@ -53,8 +53,11 @@ class Tray:
         GLib.timeout_add_seconds(5, self.refresh)
 
     def refresh(self):
-        status = output("twingate", "status") or "unknown"
         self.running = output("systemctl", "is-active", "twingate") in ("active", "activating")
+        # `twingate status` logs an "auth.sock socket is not found" error to the
+        # journal every time it runs while the daemon is down, so only ask it
+        # when the service is up.
+        status = (output("twingate", "status") or "unknown") if self.running else "not-running"
         self.status_item.set_label(f"Twingate: {status}")
         self.toggle_item.set_label("Disconnect" if self.running else "Connect")
         self.indicator.set_icon_full(ON_ICON if status == "online" else OFF_ICON, status)
